@@ -1,0 +1,685 @@
+{
+  "total_cases": 216,
+  "labels": [
+    "SUPPORTED",
+    "CONFLICT",
+    "INSUFFICIENT_EVIDENCE"
+  ],
+  "baselines": {
+    "Raw VLM (No Verifier)": {
+      "accuracy": 35.65,
+      "precision": 0.0,
+      "recall": 0.0,
+      "hallucination_f1": 0.0,
+      "false_rejection_rate": 0.0,
+      "ece": 0.5435,
+      "calibration_curve": [
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.9,
+          "empirical_accuracy": 0.3565,
+          "count": 216
+        }
+      ],
+      "avg_latency_ms": 0.003,
+      "confusion_matrix": [
+        [
+          77,
+          0,
+          0
+        ],
+        [
+          121,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          0
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 33.33
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 0.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 37.5
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 50.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 50.0
+        }
+      }
+    },
+    "OCR-Only Verifier": {
+      "accuracy": 68.06,
+      "precision": 98.89,
+      "recall": 64.03,
+      "hallucination_f1": 77.73,
+      "false_rejection_rate": 1.3,
+      "ece": 0.3798,
+      "calibration_curve": [
+        {
+          "bin": "0.0-0.2",
+          "mean_confidence": 0.1675,
+          "empirical_accuracy": 1.0,
+          "count": 29
+        },
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.333,
+          "empirical_accuracy": 0.75,
+          "count": 4
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.55,
+          "empirical_accuracy": 1.0,
+          "count": 4
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.7059,
+          "empirical_accuracy": 0.5676,
+          "count": 37
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.981,
+          "empirical_accuracy": 0.6338,
+          "count": 142
+        }
+      ],
+      "avg_latency_ms": 0.023,
+      "confusion_matrix": [
+        [
+          76,
+          1,
+          0
+        ],
+        [
+          50,
+          71,
+          0
+        ],
+        [
+          0,
+          18,
+          0
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 61.36
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 0.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 75.0
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 100.0
+        }
+      }
+    },
+    "Uniform Evidence Fusion": {
+      "accuracy": 51.85,
+      "precision": 89.47,
+      "recall": 48.92,
+      "hallucination_f1": 63.26,
+      "false_rejection_rate": 10.39,
+      "ece": 0.2857,
+      "calibration_curve": [
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.3666,
+          "empirical_accuracy": 0.6667,
+          "count": 12
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.4681,
+          "empirical_accuracy": 0.6667,
+          "count": 51
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.7139,
+          "empirical_accuracy": 0.451,
+          "count": 102
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.8855,
+          "empirical_accuracy": 0.4706,
+          "count": 51
+        }
+      ],
+      "avg_latency_ms": 30.504,
+      "confusion_matrix": [
+        [
+          69,
+          8,
+          0
+        ],
+        [
+          71,
+          37,
+          13
+        ],
+        [
+          0,
+          12,
+          6
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 39.39
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 50.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 66.67
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 62.5
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 95.83
+        }
+      }
+    },
+    "Field-Aware Verifier (Ours)": {
+      "accuracy": 92.59,
+      "precision": 96.95,
+      "recall": 91.37,
+      "hallucination_f1": 94.07,
+      "false_rejection_rate": 5.19,
+      "ece": 0.067,
+      "calibration_curve": [
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.4,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.535,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.7298,
+          "empirical_accuracy": 0.7407,
+          "count": 27
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.9153,
+          "empirical_accuracy": 0.948,
+          "count": 173
+        }
+      ],
+      "avg_latency_ms": 15.379,
+      "confusion_matrix": [
+        [
+          73,
+          4,
+          0
+        ],
+        [
+          12,
+          109,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 87.88
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 100.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 100.0
+        }
+      }
+    }
+  },
+  "ablations": {
+    "Full Field-Aware (All 4 Signals)": {
+      "accuracy": 92.59,
+      "precision": 96.95,
+      "recall": 91.37,
+      "hallucination_f1": 94.07,
+      "false_rejection_rate": 5.19,
+      "ece": 0.067,
+      "calibration_curve": [
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.4,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.535,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.7298,
+          "empirical_accuracy": 0.7407,
+          "count": 27
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.9153,
+          "empirical_accuracy": 0.948,
+          "count": 173
+        }
+      ],
+      "avg_latency_ms": 15.434,
+      "confusion_matrix": [
+        [
+          73,
+          4,
+          0
+        ],
+        [
+          12,
+          109,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 87.88
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 100.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 100.0
+        }
+      }
+    },
+    "w/o OCR Signal": {
+      "accuracy": 89.35,
+      "precision": 92.03,
+      "recall": 91.37,
+      "hallucination_f1": 91.7,
+      "false_rejection_rate": 14.29,
+      "ece": 0.0266,
+      "calibration_curve": [
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.4,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.5344,
+          "empirical_accuracy": 0.5385,
+          "count": 13
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.7254,
+          "empirical_accuracy": 0.76,
+          "count": 25
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.9355,
+          "empirical_accuracy": 0.9353,
+          "count": 170
+        }
+      ],
+      "avg_latency_ms": 22.345,
+      "confusion_matrix": [
+        [
+          66,
+          11,
+          0
+        ],
+        [
+          12,
+          109,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 85.61
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 100.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 83.33
+        }
+      }
+    },
+    "w/o Layout/Spatial Signal": {
+      "accuracy": 84.72,
+      "precision": 96.09,
+      "recall": 88.49,
+      "hallucination_f1": 92.13,
+      "false_rejection_rate": 6.49,
+      "ece": 0.0796,
+      "calibration_curve": [
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.4,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.5661,
+          "empirical_accuracy": 0.7143,
+          "count": 28
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.6724,
+          "empirical_accuracy": 0.4762,
+          "count": 21
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.9378,
+          "empirical_accuracy": 0.9119,
+          "count": 159
+        }
+      ],
+      "avg_latency_ms": 17.61,
+      "confusion_matrix": [
+        [
+          72,
+          5,
+          0
+        ],
+        [
+          16,
+          105,
+          0
+        ],
+        [
+          0,
+          12,
+          6
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 84.09
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 0.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 100.0
+        }
+      }
+    },
+    "w/o Visual Signal": {
+      "accuracy": 92.59,
+      "precision": 96.95,
+      "recall": 91.37,
+      "hallucination_f1": 94.07,
+      "false_rejection_rate": 5.19,
+      "ece": 0.0647,
+      "calibration_curve": [
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.4,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.5356,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.7279,
+          "empirical_accuracy": 0.7083,
+          "count": 24
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.9204,
+          "empirical_accuracy": 0.9489,
+          "count": 176
+        }
+      ],
+      "avg_latency_ms": 15.822,
+      "confusion_matrix": [
+        [
+          73,
+          4,
+          0
+        ],
+        [
+          12,
+          109,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 87.88
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 100.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 100.0
+        }
+      }
+    },
+    "w/o Numerical/Structural Signal": {
+      "accuracy": 91.2,
+      "precision": 96.88,
+      "recall": 89.21,
+      "hallucination_f1": 92.88,
+      "false_rejection_rate": 5.19,
+      "ece": 0.0557,
+      "calibration_curve": [
+        {
+          "bin": "0.2-0.4",
+          "mean_confidence": 0.4,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.4-0.6",
+          "mean_confidence": 0.5324,
+          "empirical_accuracy": 1.0,
+          "count": 8
+        },
+        {
+          "bin": "0.6-0.8",
+          "mean_confidence": 0.7707,
+          "empirical_accuracy": 0.8286,
+          "count": 35
+        },
+        {
+          "bin": "0.8-1.0",
+          "mean_confidence": 0.9123,
+          "empirical_accuracy": 0.9212,
+          "count": 165
+        }
+      ],
+      "avg_latency_ms": 16.727,
+      "confusion_matrix": [
+        [
+          73,
+          4,
+          0
+        ],
+        [
+          15,
+          106,
+          0
+        ],
+        [
+          0,
+          0,
+          18
+        ]
+      ],
+      "per_field": {
+        "AMOUNT": {
+          "count": 132,
+          "accuracy": 85.61
+        },
+        "IDENTIFIER": {
+          "count": 12,
+          "accuracy": 100.0
+        },
+        "DATE": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "TABLE_CELL": {
+          "count": 24,
+          "accuracy": 100.0
+        },
+        "FIELD_ASSOCIATION": {
+          "count": 24,
+          "accuracy": 100.0
+        }
+      }
+    }
+  },
+  "learned_calibration": {
+    "heuristic_ece": 0.067,
+    "calibrated_ece": 0.0007,
+    "learned_weights": {
+      "ocr": -1.0318,
+      "layout": -0.1717,
+      "visual": -0.3165,
+      "numeric_structural": -0.8191,
+      "intercept": 3.9964
+    },
+    "calibration_curve": [
+      {
+        "bin": "0.8-1.0",
+        "mean_confidence": 0.9266,
+        "empirical_accuracy": 0.9259,
+        "count": 216
+      }
+    ]
+  }
+}
