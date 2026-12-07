@@ -1,0 +1,32 @@
+% Auto-generated IEEE/ACM LaTeX Tables for DocVLM TrustShield
+\begin{table}[t]
+\centering
+\caption{Multi-Domain Verification Performance across 600 Cases (CORD, SROIE, FUNSD).}
+\begin{tabular}{lcccc}
+\hline
+\textbf{Method} & \textbf{Accuracy (\%)} & \textbf{Halluc. F1 (\%)} & \textbf{ECE ($\downarrow$)} & \textbf{Latency (ms)} \\
+\hline
+Raw VLM (No Verifier) & 50.00 & 0.00 & 0.4000 & 0.00 \\
+Heuristic Field-Aware & 76.00 & 80.52 & 0.1728 & 19.55 \\
+Uniform Evidence Fusion & 78.83 & 82.73 & 0.1598 & 47.02 \\
+OCR-Only Verifier & 91.67 & 100.00 & 0.1188 & 0.08 \\
+\textbf{Trained ML Meta-Verifier (Ours)} & \textbf{96.83} & \textbf{100.00} & \textbf{0.0363} & 3.77 \\
+\hline
+\end{tabular}
+\label{tab:multidomain}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Zero-Shot Cross-Domain Transfer (Trained Exclusively on CORD Receipts).}
+\begin{tabular}{llcc}
+\hline
+\textbf{Target Domain} & \textbf{Evaluation Protocol} & \textbf{Samples} & \textbf{Accuracy (\%)} \\
+\hline
+CORD Receipts & 5-Fold In-Domain CV & 200 & 93.50 \\
+SROIE Invoices & Zero-Shot Transfer & 200 & \textbf{98.50} \\
+FUNSD Forms & Zero-Shot Transfer & 200 & \textbf{97.00} \\
+\hline
+\end{tabular}
+\label{tab:zeroshot}
+\end{table}

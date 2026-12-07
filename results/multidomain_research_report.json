@@ -1,0 +1,97 @@
+{
+  "total_cases": 600,
+  "baselines": {
+    "Raw VLM (No Verifier)": {
+      "accuracy": 50.0,
+      "hallucination_f1": 0.0,
+      "ece": 0.4,
+      "avg_latency_ms": 0.002
+    },
+    "OCR-Only Verifier": {
+      "accuracy": 91.67,
+      "hallucination_f1": 100.0,
+      "ece": 0.1188,
+      "avg_latency_ms": 0.076
+    },
+    "Uniform Evidence Fusion": {
+      "accuracy": 78.83,
+      "hallucination_f1": 82.73,
+      "ece": 0.1598,
+      "avg_latency_ms": 47.024
+    },
+    "Heuristic Field-Aware": {
+      "accuracy": 76.0,
+      "hallucination_f1": 80.52,
+      "ece": 0.1728,
+      "avg_latency_ms": 19.551
+    },
+    "Trained ML Meta-Verifier (Ours)": {
+      "accuracy": 96.83,
+      "hallucination_f1": 100.0,
+      "ece": 0.0363,
+      "avg_latency_ms": 3.769
+    }
+  },
+  "cross_domain_transfer": {
+    "CORD_RECEIPT": {
+      "mode": "5-Fold In-Domain CV",
+      "samples": 200,
+      "accuracy": 93.5
+    },
+    "SROIE_INVOICE": {
+      "mode": "Zero-Shot Cross-Domain Transfer",
+      "samples": 200,
+      "accuracy": 98.5
+    },
+    "FUNSD_FORM": {
+      "mode": "Zero-Shot Cross-Domain Transfer",
+      "samples": 200,
+      "accuracy": 97.0
+    }
+  },
+  "feature_importances": {
+    "ocr_best_fuzzy": 0.2995,
+    "is_identifier": 0.1416,
+    "ocr_exact_num_match": 0.1216,
+    "ocr_partial_fuzzy": 0.1064,
+    "is_field_assoc": 0.0451,
+    "vis_contrast": 0.0404,
+    "is_amount": 0.0351,
+    "is_table_cell": 0.0318,
+    "norm_y_pos": 0.0287,
+    "anchor_min_dist": 0.0263,
+    "anchor_dx": 0.0219,
+    "ocr_token_conf": 0.0196,
+    "is_date": 0.0186,
+    "vis_ink_density": 0.0178,
+    "anchor_dy": 0.0146,
+    "date_exact_match": 0.0124,
+    "vis_sharpness": 0.0058,
+    "num_top2_rank": 0.0053,
+    "anchor_present": 0.0036,
+    "regex_format_valid": 0.0033,
+    "num_subset_sum_match": 0.0006
+  },
+  "confusion_matrix": [
+    [
+      300,
+      0,
+      0
+    ],
+    [
+      0,
+      243,
+      7
+    ],
+    [
+      0,
+      12,
+      38
+    ]
+  ],
+  "labels": [
+    "SUPPORTED",
+    "CONFLICT",
+    "INSUFFICIENT_EVIDENCE"
+  ]
+}
